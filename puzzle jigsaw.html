@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Jigsaw Harmony — Budaya Aceh</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Jigsaw Harmony — Budaya Aceh</h1>
+    <button id="toggle-music" class="btn">▶ Musik</button>
+  </header>
+  <div class="container">
+
+    <!-- Halaman Pembuka -->
+    <section id="page-welcome" class="page active">
+      <h2>Selamat datang di <span style="color:var(--accent)">Jigsaw Harmony</span></h2>
+      <p>Belajar IPS sambil mengenal budaya Aceh. Pilih tema, susun puzzle, jawab refleksi, dan kerjakan evaluasi.</p>
+      <button class="btn" onclick="openMenu()">Mulai</button>
+      <button class="btn secondary" onclick="alert('Pilih tema, susun puzzle, jawab pertanyaan refleksi, kerjakan evaluasi. Gunakan bantuan max 2x.')">Panduan</button>
+    </section>
+
+    <!-- Menu Utama -->
+    <section id="page-menu" class="page">
+      <h2>Pilih Tema Puzzle</h2>
+      <div class="tema-grid">
+        <div class="tema-card" onclick="startPuzzle('keragaman')">
+          <img src="tari saman.jpg" alt="Keragaman Budaya">
+          <p>Keragaman Budaya</p>
+        </div>
+        <div class="tema-card" onclick="startPuzzle('meugang')">
+          <img src="tradisi-meugang-aceh-8wby-dom.jpg" alt="Tradisi Meugang">
+          <p>Tradisi Meugang</p>
+        </div>
+        <div class="tema-card" onclick="startPuzzle('gotong')">
+          <img src="peusijuk-tradisi-warisan-leluhur-masyarakat-aceh-Er3ThqQ5eV.jpg" alt="Gotong Royong">
+          <p>Gotong Royong / Peusijuek</p>
+        </div>
+      </div>
+      <button class="btn ghost" onclick="openWelcome()">Kembali</button>
+    </section>
+
+    <!-- Puzzle -->
+    <section id="page-puzzle" class="page">
+      <h2>Susun Puzzle — <span id="theme-title"></span></h2>
+      <div class="puzzle-wrap">
+        <div>
+          <div id="board" class="board"></div>
+          <div style="margin-top:10px;">Waktu: <span id="timer">05:00</span> | 
+            <button class="btn ghost" onclick="giveHint()">Bantuan (<span id="hints">2</span>)</button>
+          </div>
+        </div>
+        <div>
+          <div style="text-align:center; font-weight:700">Potongan</div>
+          <div id="pool" class="pieces-pool"></div>
+        </div>
+      </div>
+      <button class="btn ghost" onclick="restartToMenu()">Batal</button>
+    </section>
+
+    <!-- Refleksi -->
+    <section id="page-reflection" class="page">
+      <h2>Refleksi Budaya</h2>
+      <p id="reflection-question"></p>
+      <textarea id="reflection-answer" placeholder="Tulis jawaban..."></textarea>
+      <button class="btn" onclick="submitReflection()">Kirim</button>
+    </section>
+
+    <!-- Evaluasi -->
+    <section id="page-eval" class="page">
+      <h2>Evaluasi</h2>
+      <div id="eval-container"></div>
+      <button class="btn" onclick="finishEval()">Selesai</button>
+    </section>
+
+    <!-- Penutup -->
+    <section id="page-end" class="page">
+      <h2>Terima kasih!</h2>
+      <p>Skor Anda: <span id="final-score"></span></p>
+      <img id="final-badge" class="badge" src="" alt="Badge">
+      <button class="btn" onclick="openMenu()">Ulangi</button>
+    </section>
+
+  </div>
+  <footer>© 2025 Media Pembelajaran Budaya Aceh</footer>
+</div>
+
+<audio id="bg-music" src="KEREN TARIAN SERUNE KALEE MUSIK TRADISIONAL ACEH SEBAGAI PREH LINTO BARO.mp3" loop></audio>
+<script src="script.js"></script>
+</body>
+</html>
